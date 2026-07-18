@@ -26,13 +26,22 @@
 							<div class="text-center">
 								<!-- Product name-->
 								<h5 class="fw-bolder" data-th-text="${a.nombre}">Fancy Product</h5>
-								<!-- Product price-->
-								<div data-th-if="${a.precioLista} == ${a.precioFinal}">																
-									<span data-th-text="${#numbers.formatCurrency(a.precioFinal)}">$40.00 - $80.00</span>
+								<!-- Product price -->
+								<div data-th-if="${a.descuento == 0}">
+    <span data-th-text="${#numbers.formatCurrency(a.precioFinal)}">
+        $40.000
+    </span>
 								</div>
-								<div data-th-if="${a.precioLista} != ${a.precioFinal}">
-									<span><s data-th-text="${#numbers.formatCurrency(a.precioLista)}">$40.00</s></span>								
-									<span data-th-text="${#numbers.formatCurrency(a.precioFinal)}">$40.00 - $80.00</span>
+
+								<div data-th-if="${a.descuento > 0}">
+    <span class="text-muted text-decoration-line-through me-1"
+		  data-th-text="${#numbers.formatCurrency(a.precioLista)}">
+        $40.000
+    </span>
+
+									<span data-th-text="${#numbers.formatCurrency(a.precioFinal)}">
+        $35.000
+    </span>
 								</div>
 							</div>
 						</div>
